@@ -1,15 +1,18 @@
 package main
 
-import "unitconvert/units"
-import "flag"
-import "fmt"
-import "os"
-import "strings"
+import (
+  "flag"
+  "fmt"
+  "os"
+  "strings"
+  "unitconvert/units"
+)
 
 func main() {
 
     flag.Usage = func() {
-      fmt.Fprintf(os.Stderr, "This is not helpful.\n")
+      fmt.Fprintf(os.Stderr, "Units available:\n")
+      fmt.Fprintf(os.Stderr, "length: cm, ft, in, km, mi, m, mm, yd\n\n")
       flag.PrintDefaults()
     }
 
@@ -19,12 +22,20 @@ func main() {
     unitType := flag.String("m", "length", "type of unit")
     flag.Parse()
 
+    unitTypeFixed := strings.Title(*unitType)
+
     unitFuncs := map[string]func(string, string, float64) float64{
       "Length": units.Length,
     }
 
-    doConvert := unitFuncs[strings.Title(*unitType)](*fromUnit, *toUnit, *convVal)
-
-    fmt.Println(*convVal, *fromUnit, "=", doConvert, *toUnit)
+    value, ok := unitFuncs[unitTypeFixed]
+    if ok {
+      _ = value
+      doConvert := unitFuncs[unitTypeFixed](*fromUnit, *toUnit, *convVal)
+      fmt.Println(*convVal, *fromUnit, "=", doConvert, *toUnit)
+    } else {
+      fmt.Println("Unknown type of unit")
+      os.Exit(1)
+    }
 
 }

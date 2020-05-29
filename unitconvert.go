@@ -8,6 +8,7 @@ import (
   "unitconvert/units"
 )
 
+// Main function
 func main() {
 
     flag.Usage = func() {

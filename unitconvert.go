@@ -14,6 +14,7 @@ func main() {
     flag.Usage = func() {
       fmt.Fprintf(os.Stderr, "Units available:\n")
       fmt.Fprintf(os.Stderr, "length: cm, ft, in, km, mi, m, mm, yd\n\n")
+      fmt.Fprintf(os.Stderr, "time: day, hr, min, mo, ms, sec, wk, yr\n\n")
       flag.PrintDefaults()
     }
 
@@ -27,6 +28,7 @@ func main() {
 
     unitFuncs := map[string]func(string, string, float64) float64{
       "Length": units.Length,
+      "Time": units.Time,
     }
 
     value, ok := unitFuncs[unitTypeFixed]

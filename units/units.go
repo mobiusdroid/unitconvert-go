@@ -1,8 +1,8 @@
 package units
 
 func convMeasurement(f, t, a float64) float64 {
-  blah := (a * f) / t
-  return blah
+  doMath := (a * f) / t
+  return doMath
 }
 
 func Length(f string, t string, a float64) float64 {

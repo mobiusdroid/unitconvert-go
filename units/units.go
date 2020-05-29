@@ -1,12 +1,15 @@
-package length
+package units
 
-import "unitconvert/utils"
+func convMeasurement(f, t, a float64) float64 {
+  blah := (a * f) / t
+  return blah
+}
 
-func Conv(f string, t string, a float64) float64 {
+func Length(f string, t string, a float64) float64 {
   //metric_base := 1.0 // millimeters in a millimeter
   imperial_base := 25.4000508001 // millimeters in an inch
   length := make(map[string]float64)
   length["in"] = imperial_base
   length["ft"] = imperial_base*12.0
-  return conversions.Basic(length[f], length[t], a)
+  return convMeasurement(length[f], length[t], a)
 }

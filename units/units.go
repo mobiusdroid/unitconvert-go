@@ -15,6 +15,24 @@ func checkUnit(u string, m map[string]float64) bool {
     return true
   }
   return false
+
+// Using a from unit (f), a to unit (t), and an amount (a)
+// Determine base values of the units and run the convert function
+// then return the final result
+func Mass(f string, t string, a float64) float64 {
+  metricBase = 1.0 // metric base - grams in a gram
+  imperialBase = 28.349523125 // imperial base - grams in an ounce
+  mass := make(map[string]float64)
+  mass["mg"] = metricBase / 1000.0
+  mass["g"] = metricBase
+  mass["oz"] = imperialBase
+  mass["lb"] = imperialBase * 16.0
+  mass["kg"] = metricBase * 1000.0
+  if checkUnit(f, mass) && checkUnit(t, mass) {
+    return convMeasurement(mass[f], mass[t], a)
+  } else {
+    return 0.0
+  }
 }
 
 // Using a from unit (f), a to unit (t), and an amount (a)
@@ -41,17 +59,17 @@ func Time(f string, t string, a float64) float64 {
 // Determine base values of the units and run the convert function
 // then return the final result
 func Length(f string, t string, a float64) float64 {
-  metric_base := 1.0 // millimeters in a millimeter
-  imperial_base := 25.4000508001 // millimeters in an inch
+  metricBase := 1.0 // millimeters in a millimeter
+  imperialBase := 25.4000508001 // millimeters in an inch
   length := make(map[string]float64)
-  length["mm"] = metric_base
-  length["cm"] = metric_base*10.0
-  length["in"] = imperial_base
-  length["ft"] = imperial_base*12.0
-  length["yd"] = imperial_base*36.0
-  length["m"] = metric_base*1000.0
-  length["km"] = metric_base*1000000.0
-  length["mi"] = imperial_base*63360.0
+  length["mm"] = metricBase
+  length["cm"] = metricBase * 10.0
+  length["in"] = imperialBase
+  length["ft"] = imperialBase * 12.0
+  length["yd"] = imperialBase * 36.0
+  length["m"] = metricBase * 1000.0
+  length["km"] = metricBase * 1000000.0
+  length["mi"] = imperialBase * 63360.0
   if checkUnit(f, length) && checkUnit(t, length) {
     return convMeasurement(length[f], length[t], a)
   } else {

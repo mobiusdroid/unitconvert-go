@@ -15,6 +15,7 @@ func main() {
       fmt.Fprintf(os.Stderr, "Units available:\n")
       fmt.Fprintf(os.Stderr, "length: cm, ft, in, km, mi, m, mm, yd\n\n")
       fmt.Fprintf(os.Stderr, "time: day, hr, min, mo, ms, sec, wk, yr\n\n")
+      fmt.Fprintf(os.Stderr, "mass: g, kg, lb, mg, oz\n\n")
       flag.PrintDefaults()
     }
 

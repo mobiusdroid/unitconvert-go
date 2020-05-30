@@ -82,3 +82,23 @@ func Digital(f string, t string, a float64) float64 {
     e.units["YiB"] = e.units["ZiB"] * binBase
     return e.convert(f, t, a)
 }
+
+func Volume(f string, t string, a float64) float64 {
+    metricBase := 1.0 // milliliters in a milliliter
+    usCustomaryBase := 4.92892159375 // milliliters in a teaspoon
+    //imperialBase := 5.916666666666667 // milliliters in a teaspoon
+    e := new(Measure)
+    e.units = make(map[string]float64)
+    e.units["ml"] = metricBase
+    e.units["tsp"] = usCustomaryBase
+    e.units["tbsp"] = usCustomaryBase * 3.0
+    e.units["floz"] = usCustomaryBase * 6.0
+    e.units["cup"] = usCustomaryBase * 48.0
+    e.units["pt"] = usCustomaryBase * 96.0
+    e.units["qt"] = usCustomaryBase * 192.0
+    e.units["gal"] = usCustomaryBase * 768.0
+    e.units["l"] = metricBase * 1000.0
+    e.units["in3"] = (usCustomaryBase * 768.0) / 231
+    e.units["ft3"] = ((usCustomaryBase * 768.0) / 231) * 1728
+    return e.convert(f, t, a)
+}

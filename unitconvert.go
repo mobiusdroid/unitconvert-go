@@ -8,15 +8,14 @@ import (
   "unitconvert/units"
 )
 
-// Main function
 func main() {
 
     flag.Usage = func() {
-      fmt.Fprintf(os.Stderr, "Units available:\n")
-      fmt.Fprintf(os.Stderr, "length: cm, ft, in, km, mi, m, mm, yd\n\n")
-      fmt.Fprintf(os.Stderr, "time: day, hr, min, mo, ms, sec, wk, yr\n\n")
-      fmt.Fprintf(os.Stderr, "mass: g, kg, lb, mg, oz\n\n")
-      flag.PrintDefaults()
+        fmt.Fprintf(os.Stderr, "Units available:\n")
+        fmt.Fprintf(os.Stderr, "length: cm, ft, in, km, mi, m, mm, yd\n\n")
+        fmt.Fprintf(os.Stderr, "time: day, hr, min, mo, ms, sec, wk, yr\n\n")
+        fmt.Fprintf(os.Stderr, "mass: g, kg, lb, mg, oz\n\n")
+        flag.PrintDefaults()
     }
 
     fromUnit := flag.String("f", "ft", "unit converting from")
@@ -28,18 +27,18 @@ func main() {
     unitTypeFixed := strings.Title(*unitType)
 
     unitFuncs := map[string]func(string, string, float64) float64{
-      "Length": units.Length,
-      "Time": units.Time,
+        "Length": units.Length,
+        "Time": units.Time,
     }
 
     value, ok := unitFuncs[unitTypeFixed]
     if ok {
-      _ = value
-      doConvert := unitFuncs[unitTypeFixed](*fromUnit, *toUnit, *convVal)
-      fmt.Println(*convVal, *fromUnit, "=", doConvert, *toUnit)
+        _ = value
+        doConvert := unitFuncs[unitTypeFixed](*fromUnit, *toUnit, *convVal)
+        fmt.Println(*convVal, *fromUnit, "=", doConvert, *toUnit)
     } else {
-      fmt.Println("Unknown type of unit")
-      os.Exit(1)
+        fmt.Println("Unknown type of unit")
+        os.Exit(1)
     }
 
 }

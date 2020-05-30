@@ -1,5 +1,7 @@
 package units
 
+import "math"
+
 type Measure struct {
     units map[string]float64
 }
@@ -53,5 +55,30 @@ func Time(f string, t string, a float64) float64 {
     e.units["wk"] = (60.0 * 24.0) * 7
     e.units["mo"] = ((60.0 * 24.0) * 365.0) / 12
     e.units["yr"] = (60.0 * 24.0) * 365.0
+    return e.convert(f, t, a)
+}
+
+func Digital(f string, t string, a float64) float64 {
+    decBase := 1000.0 // decimal base - bytes in a byte
+    binBase := 1024.0 // binary base - bytes in a byte
+    e := new(Measure)
+    e.units = make(map[string]float64)
+    e.units["B"] = decBase / decBase
+    e.units["kB"] = decBase
+    e.units["KiB"] = binBase
+    e.units["MB"] = math.Pow(decBase, 2)
+    e.units["MiB"] = math.Pow(binBase, 2)
+    e.units["GB"] = e.units["MB"] * decBase
+    e.units["GiB"] = e.units["MiB"] * binBase
+    e.units["TB"] = e.units["GB"] * decBase
+    e.units["TiB"] = e.units["GiB"] * binBase
+    e.units["PB"] = e.units["TB"] * decBase
+    e.units["PiB"] = e.units["TiB"] * binBase
+    e.units["EB"] = e.units["PB"] * decBase
+    e.units["EiB"] = e.units["PiB"] * binBase
+    e.units["ZB"] = e.units["EB"] * decBase
+    e.units["ZiB"] = e.units["EiB"] * binBase
+    e.units["YB"] = e.units["ZB"] * decBase
+    e.units["YiB"] = e.units["ZiB"] * binBase
     return e.convert(f, t, a)
 }

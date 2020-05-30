@@ -12,9 +12,11 @@ func main() {
 
     flag.Usage = func() {
         fmt.Fprintf(os.Stderr, "Units available:\n")
-        fmt.Fprintf(os.Stderr, "length: cm, ft, in, km, mi, m, mm, yd\n\n")
-        fmt.Fprintf(os.Stderr, "time: day, hr, min, mo, ms, sec, wk, yr\n\n")
-        fmt.Fprintf(os.Stderr, "mass: g, kg, lb, mg, oz\n\n")
+        fmt.Fprintf(os.Stderr, "length: cm, ft, in, km, mi, m, mm, yd\n")
+        fmt.Fprintf(os.Stderr, "time: day, hr, min, mo, ms, sec, wk, yr\n")
+        fmt.Fprintf(os.Stderr, "mass: g, kg, lb, mg, oz\n")
+        fmt.Fprintf(os.Stderr, "digital: B, kB, KiB, MB, MiB, GB, GiB, TB, TiB\n")
+        fmt.Fprintf(os.Stderr, "         PB, PiB, EB, EiB, ZB, ZiB, YB, YiB\n\n")
         flag.PrintDefaults()
     }
 
@@ -30,6 +32,7 @@ func main() {
         "Length": units.Length,
         "Time": units.Time,
         "Mass": units.Mass,
+        "Digital": units.Digital,
     }
 
     value, ok := unitFuncs[unitTypeFixed]

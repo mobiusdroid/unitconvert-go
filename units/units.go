@@ -15,13 +15,15 @@ func checkUnit(u string, m map[string]float64) bool {
     return true
   }
   return false
+}
+
 
 // Using a from unit (f), a to unit (t), and an amount (a)
 // Determine base values of the units and run the convert function
 // then return the final result
 func Mass(f string, t string, a float64) float64 {
-  metricBase = 1.0 // metric base - grams in a gram
-  imperialBase = 28.349523125 // imperial base - grams in an ounce
+  metricBase := 1.0 // metric base - grams in a gram
+  imperialBase := 28.349523125 // imperial base - grams in an ounce
   mass := make(map[string]float64)
   mass["mg"] = metricBase / 1000.0
   mass["g"] = metricBase

@@ -29,6 +29,7 @@ func main() {
     unitFuncs := map[string]func(string, string, float64) float64{
         "Length": units.Length,
         "Time": units.Time,
+        "Mass": units.Mass,
     }
 
     value, ok := unitFuncs[unitTypeFixed]

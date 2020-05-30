@@ -15,10 +15,12 @@ func main() {
         fmt.Fprintf(os.Stderr, "length: mm, cm, in, ft, yd, m, km, mi\n")
         fmt.Fprintf(os.Stderr, "time: ms, sec, min, hr, day, wk, mo, yr\n")
         fmt.Fprintf(os.Stderr, "mass: mg, g, oz, lb, kg\n")
-        fmt.Fprintf(os.Stderr, "digital: B, kB, KiB, MB, MiB, GB, GiB, TB, TiB\n")
-        fmt.Fprintf(os.Stderr, "         PB, PiB, EB, EiB, ZB, ZiB, YB, YiB\n")
-        fmt.Fprintf(os.Stderr, "volume: ml, tsp, tbsp, floz, cup, pt, qt, gal\n")
-        fmt.Fprintf(os.Stderr, "        l, in3, ft3\n\n")
+        fmt.Fprintf(os.Stderr, "digital: B, kB, KiB, MB, MiB, GB, GiB, TB, TiB\n" +
+                               "         PB, PiB, EB, EiB, ZB, ZiB, YB, YiB\n")
+        fmt.Fprintf(os.Stderr, "volume: ml, tsp, tbsp, floz, cup, pt, qt, gal\n" +
+                               "        l, in3, ft3\n\n")
+        fmt.Fprintf(os.Stderr, "Usage example:\n")
+        fmt.Fprintf(os.Stderr, "./unitconvert -f=gal -t=floz -a=1 -m=volume\n\n")
         flag.PrintDefaults()
     }
 

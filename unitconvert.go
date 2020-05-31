@@ -40,6 +40,25 @@ func main() {
         "Volume": units.Volume,
     }
 
+    setFlags := make(map[string]bool)
+    flag.Visit(func(f *flag.Flag) {
+        setFlags[f.Name] = true
+    })
+
+    allFlags := []string{}
+    flag.VisitAll(func(f *flag.Flag) {
+        allFlags = append(allFlags, f.Name)
+        if !setFlags[f.Name] {
+            fmt.Println("-"+f.Name, "not set")
+        }
+    })
+
+    if len(setFlags) != len(allFlags) {
+        fmt.Println("All flags are required")
+        flag.Usage()
+        os.Exit(1)
+    }
+
     value, ok := unitFuncs[unitTypeFixed]
     if ok {
         _ = value
@@ -47,6 +66,7 @@ func main() {
         fmt.Println(*convVal, *fromUnit, "=", doConvert, *toUnit)
     } else {
         fmt.Println("Unknown type of unit")
+        flag.Usage()
         os.Exit(1)
     }
 
